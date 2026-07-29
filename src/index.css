@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-quicksand: "Quicksand", sans-serif;
+  --font-mono: "Fira Code", "Space Mono", monospace;
+}
+
+/* Custom styles for high-fidelity worksheet design */
+
+/* Student Grid (Ô ly học sinh) - Realistic blue grid notebook lines for primary school */
+.notebook-grid {
+  position: relative;
+  background-color: #fff;
+  background-image: 
+    linear-gradient(rgba(147, 197, 253, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 197, 253, 0.4) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  border-radius: 4px;
+}
+
+.notebook-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 1px;
+  height: 100%;
+  background-color: rgba(239, 68, 68, 0.3); /* Margin line */
+}
+
+/* Printing styles to cleanly isolate the worksheet page when saving as PDF */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  
+  /* Hide non-printable panels: Sidebar, Buttons, Top navigation */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Force worksheet container to fill the page with standard printing margins */
+  .print-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  
+  /* Prevent page-breaks in the middle of a question */
+  .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Background graphics should keep their colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

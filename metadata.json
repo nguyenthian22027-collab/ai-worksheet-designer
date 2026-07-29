@@ -1,0 +1,8 @@
+{
+  "name": "AI Worksheet Designer",
+  "description": "Công cụ thiết kế phiếu học tập thông minh tự động phân tích và làm đẹp bố cục từ file DOCX hoặc nội dung thô.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
